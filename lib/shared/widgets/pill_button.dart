@@ -4,10 +4,6 @@ import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_spacing.dart';
 import '../../core/constants/app_text_styles.dart';
 
-/// Reusable pill-shaped button used in the dashboard header
-/// and for action items like "Credit Score Factors".
-///
-/// Supports an optional leading icon and customizable colors.
 class PillButton extends StatelessWidget {
   const PillButton({
     super.key,

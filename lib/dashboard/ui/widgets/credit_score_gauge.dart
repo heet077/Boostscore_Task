@@ -5,22 +5,6 @@ import 'package:flutter/material.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_text_styles.dart';
 
-/// Credit Score Gauge — the centerpiece of the BoostScore dashboard.
-///
-/// Renders a half-circle arc gauge (300–900 scale) using [CustomPainter].
-/// No third-party gauge libraries are used.
-///
-/// Architecture:
-/// ┌─────────────────────────────────────────┐
-/// │  SizedBox (constrains overall size)     │
-/// │  ├─ CustomPaint (_CreditGaugePainter)   │
-/// │  │  ├─ Background track (grey arc)      │
-/// │  │  ├─ Gradient arc (red→green)         │
-/// │  │  ├─ Tick marks at regular intervals  │
-/// │  │  └─ Pointer triangle at score angle  │
-/// │  └─ Positioned score text (center)      │
-/// │  └─ Labels ("300" left, "900" right)    │
-/// └─────────────────────────────────────────┘
 class CreditScoreGauge extends StatefulWidget {
   const CreditScoreGauge({
     super.key,
@@ -98,7 +82,6 @@ class _CreditScoreGaugeState extends State<CreditScoreGauge>
               child: Stack(
                 alignment: Alignment.center,
                 children: [
-                  // ─── Gauge Arc ─────────────────────────────
                   CustomPaint(
                     size: Size(gaugeSize, gaugeHeight),
                     painter: _CreditGaugePainter(
@@ -108,7 +91,6 @@ class _CreditScoreGaugeState extends State<CreditScoreGauge>
                     ),
                   ),
 
-                  // ─── Center Score Display ──────────────────
                   Positioned(
                     bottom: gaugeHeight * 0.15,
                     child: Row(
@@ -133,7 +115,6 @@ class _CreditScoreGaugeState extends State<CreditScoreGauge>
                     ),
                   ),
 
-                  // ─── Min Label (300) ───────────────────────
                   Positioned(
                     bottom: 0,
                     left: gaugeSize * 0.16,
@@ -147,7 +128,6 @@ class _CreditScoreGaugeState extends State<CreditScoreGauge>
                     ),
                   ),
 
-                  // ─── Max Label (900) ───────────────────────
                   Positioned(
                     bottom: 0,
                     right: gaugeSize * 0.16,
@@ -170,7 +150,6 @@ class _CreditScoreGaugeState extends State<CreditScoreGauge>
   }
 }
 
-/// Enhanced CustomPainter with 3D needle and glossy gradient.
 class _CreditGaugePainter extends CustomPainter {
   _CreditGaugePainter({
     required this.score,
@@ -188,7 +167,6 @@ class _CreditGaugePainter extends CustomPainter {
     final radius = size.width * 0.38;
     final strokeWidth = size.width * 0.07;
 
-    // ─── 0. Background Subtle Glow ──────────────────
     final bgGlowPaint = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = strokeWidth * 1.5
@@ -202,7 +180,6 @@ class _CreditGaugePainter extends CustomPainter {
       bgGlowPaint,
     );
 
-    // ─── 1. Background Track (Shadowed Neumorphic) ────
     final trackPaint = Paint()
       ..color = Colors.black.withValues(alpha: 0.05)
       ..style = PaintingStyle.stroke
@@ -217,7 +194,6 @@ class _CreditGaugePainter extends CustomPainter {
       trackPaint,
     );
 
-    // ─── 2. Vibrant Smooth Gradient Arc ────────────────
     final arcRect = Rect.fromCircle(center: center, radius: radius);
     final fillPaint = Paint()
       ..style = PaintingStyle.stroke
@@ -248,13 +224,10 @@ class _CreditGaugePainter extends CustomPainter {
       Color(0xFF1B5E20), // Dark Green
     ];
 
-    // ─── 3. Colored Inner Lines ───────────────────────
     _drawColoredInnerLines(canvas, center, radius, strokeWidth, arcColors);
 
-    // ─── 4. Glossy 3D Needle ─────────────────────────
     _draw3DNeedle(canvas, center, radius, strokeWidth);
 
-    // ─── 6. Pivot Center ──────────────────────────────
     _drawPivot(canvas, center);
   }
 
@@ -326,7 +299,6 @@ class _CreditGaugePainter extends CustomPainter {
       center.dy + baseWidth * math.sin(angle + math.pi / 2),
     );
 
-    // ─── Needle Shadow ──────────────────────────────
     final shadowPath = Path()
       ..moveTo(bLeft.dx + 2, bLeft.dy + 3)
       ..lineTo(tip.dx + 2, tip.dy + 3)
@@ -339,7 +311,6 @@ class _CreditGaugePainter extends CustomPainter {
         ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4),
     );
 
-    // ─── Needle Body ────────────────────────────────
     final needlePaint = Paint()
       ..shader = LinearGradient(
         colors: [
@@ -355,7 +326,6 @@ class _CreditGaugePainter extends CustomPainter {
       ..close();
     canvas.drawPath(needlePath, needlePaint);
 
-    // ─── Glossy Highlight ────────────────────────────
     final glossPath = Path()
       ..moveTo(bLeft.dx, bLeft.dy)
       ..lineTo(tip.dx, tip.dy)

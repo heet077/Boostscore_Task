@@ -7,19 +7,12 @@ import '../../auth/ui/login_screen.dart';
 import '../../auth/ui/otp_screen.dart';
 import '../../dashboard/ui/dashboard_screen.dart';
 
-/// Application route paths — centralized to avoid hardcoded strings.
 abstract final class AppRoutes {
   static const String login = '/login';
   static const String otp = '/otp';
   static const String dashboard = '/dashboard';
 }
 
-/// Provider for [GoRouter] so it can react to auth state changes.
-///
-/// The router watches [authStateProvider] and redirects accordingly:
-/// - Unauthenticated users trying to access `/dashboard` → sent to `/login`
-/// - Authenticated users on `/login` or `/otp` → sent to `/dashboard`
-/// - OTP-sent state → navigates to `/otp`
 final appRouterProvider = Provider<GoRouter>((ref) {
   final authState = ref.watch(authStateProvider);
 

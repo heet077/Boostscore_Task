@@ -5,16 +5,6 @@ import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_spacing.dart';
 import '../../core/constants/app_text_styles.dart';
 
-/// Reusable info card used on the dashboard to display
-/// credit score factors like Credit Mix and Credit Age.
-///
-/// Features:
-/// - Title (e.g., "CREDIT MIX")
-/// - Rating label with color (e.g., "average" in orange)
-/// - Value display (e.g., "11%")
-/// - Subtitle hint (e.g., "Balance your mix")
-/// - Mini progress arc on the left side
-/// - Chevron for drill-down navigation
 class InfoCard extends StatelessWidget {
   const InfoCard({
     super.key,
@@ -76,7 +66,6 @@ class InfoCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // ─── Title ─────────────────────────────────
             Text(
               title,
               style: AppTextStyles.labelMedium.copyWith(
@@ -88,7 +77,6 @@ class InfoCard extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.xs),
 
-            // ─── Rating Label ──────────────────────────
             Text(
               rating.toUpperCase(),
               style: AppTextStyles.bodyLarge.copyWith(
@@ -100,7 +88,6 @@ class InfoCard extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.md),
 
-            // ─── Value + Mini Arc ──────────────────────
             Row(
               children: [
                 // Mini progress arc with glow
@@ -127,7 +114,6 @@ class InfoCard extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.xs),
 
-            // ─── Subtitle + Chevron ────────────────────
             Row(
               children: [
                 Expanded(
@@ -153,8 +139,6 @@ class InfoCard extends StatelessWidget {
   }
 }
 
-/// Paints a small decorative arc to visually represent
-/// the factor's relative performance.
 class _MiniArcPainter extends CustomPainter {
   _MiniArcPainter({required this.color});
 

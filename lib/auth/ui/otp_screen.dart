@@ -8,11 +8,6 @@ import '../../core/constants/app_text_styles.dart';
 import '../auth_providers.dart';
 import '../data/models/auth_state.dart';
 
-/// OTP verification screen — second step of the auth flow.
-///
-/// Displays 6 individual digit input fields for the OTP code.
-/// On successful verification, the auth provider stores the token
-/// and the router redirects to the dashboard.
 class OtpScreen extends ConsumerStatefulWidget {
   const OtpScreen({super.key});
 
@@ -21,13 +16,11 @@ class OtpScreen extends ConsumerStatefulWidget {
 }
 
 class _OtpScreenState extends ConsumerState<OtpScreen> {
-  /// Controllers for each of the 6 OTP digit fields.
   final List<TextEditingController> _controllers = List.generate(
     6,
     (_) => TextEditingController(),
   );
 
-  /// Focus nodes for each digit field — enables auto-advance.
   final List<FocusNode> _focusNodes = List.generate(6, (_) => FocusNode());
 
   @override
@@ -41,10 +34,8 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
     super.dispose();
   }
 
-  /// Concatenates all 6 digit fields into a single OTP string.
   String get _otpCode => _controllers.map((c) => c.text).join();
 
-  /// Returns true when all 6 fields have exactly 1 digit.
   bool get _isOtpComplete => _controllers.every((c) => c.text.length == 1);
 
   void _onVerify() {
@@ -83,7 +74,6 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                // ─── Title ─────────────────────────────────
                 Image.asset('assets/logo.png', height: isTablet ? 64 : 64),
                 const SizedBox(height: AppSpacing.xs),
                 Text(
@@ -103,7 +93,6 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
                 ),
                 const SizedBox(height: AppSpacing.xl),
 
-                // ─── OTP Input Fields ──────────────────────
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: List.generate(6, (index) {
@@ -167,7 +156,6 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
                 ),
                 const SizedBox(height: AppSpacing.lg),
 
-                // ─── Error Message ─────────────────────────
                 if (authState.status == AuthStatus.error &&
                     authState.errorMessage != null)
                   Padding(
@@ -181,7 +169,6 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
                     ),
                   ),
 
-                // ─── Verify Button ──────────────────────────
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: isTablet ? 40 : 0),
                   child: SizedBox(
@@ -205,7 +192,6 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
                 ),
                 const SizedBox(height: AppSpacing.lg),
 
-                // ─── Resend Hint ────────────────────────────
                 Text(
                   'Didn\'t receive the code? Try any 6 digits.',
                   style: AppTextStyles.bodySmall.copyWith(

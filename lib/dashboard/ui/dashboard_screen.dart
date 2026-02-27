@@ -13,27 +13,6 @@ import '../providers/dashboard_providers.dart';
 import 'widgets/credit_score_gauge.dart';
 import 'widgets/shimmer_dashboard.dart';
 
-/// Dashboard screen — the main screen after successful authentication.
-///
-/// Displays the user's credit score, factors, and actionable insights.
-/// Implements all UI states: loading (shimmer), data, error, and empty.
-/// Uses [AnimatedSwitcher] for smooth transitions between states.
-///
-/// Layout structure:
-/// ┌──────────────────────────────────────┐
-/// │ Blue Header Section                  │
-/// │  ├ "Start Improvement Plan Now" pill │
-/// │  ├ WhatsApp circle button            │
-/// │  └ Profile circle button             │
-/// ├──────────────────────────────────────┤
-/// │ White Content Container              │
-/// │  ├ Greeting + Next Report Date       │
-/// │  ├ CreditScoreGauge (CustomPainter)  │
-/// │  ├ "Credit Score Factors" pill       │
-/// │  ├ InfoCard (Credit Mix)             │
-/// │  ├ InfoCard (Credit Age)             │
-/// │  └ "Detailed Insights" CTA          │
-/// └──────────────────────────────────────┘
 class DashboardScreen extends ConsumerWidget {
   const DashboardScreen({super.key});
 
@@ -48,10 +27,8 @@ class DashboardScreen extends ConsumerWidget {
       body: SafeArea(
         child: Column(
           children: [
-            // ─── Blue Header Section ───────────────────
             _buildHeader(context, ref, isTablet),
 
-            // ─── White Content Container ───────────────
             Expanded(
               child: Container(
                 width: double.infinity,
@@ -88,7 +65,6 @@ class DashboardScreen extends ConsumerWidget {
     );
   }
 
-  /// Simplified header with logo and a row of circular action buttons.
   Widget _buildHeader(BuildContext context, WidgetRef ref, bool isTablet) {
     return Container(
       padding: EdgeInsets.fromLTRB(
@@ -148,7 +124,6 @@ class DashboardScreen extends ConsumerWidget {
     );
   }
 
-  /// Shows a simple, beautiful, and colorful logout confirmation dialog.
   void _showLogoutDialog(BuildContext context, WidgetRef ref) {
     showDialog(
       context: context,
@@ -278,7 +253,6 @@ class DashboardScreen extends ConsumerWidget {
     );
   }
 
-  /// Main dashboard content — visible after data loads.
   Widget _buildDashboardContent(
     BuildContext context,
     DashboardData data,
@@ -287,7 +261,6 @@ class DashboardScreen extends ConsumerWidget {
     return _StaggeredListAnimator(
       isTablet: isTablet,
       children: [
-        // ─── Greeting + Next Report ──────────────────
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -339,11 +312,9 @@ class DashboardScreen extends ConsumerWidget {
         ),
         const SizedBox(height: AppSpacing.xs),
 
-        // ─── Credit Score Gauge ──────────────────────
         Center(child: CreditScoreGauge(score: data.creditScore)),
         const SizedBox(height: AppSpacing.lg),
 
-        // ─── Credit Score Factors Section ────────────
         Center(
           child: Column(
             children: [
@@ -388,11 +359,9 @@ class DashboardScreen extends ConsumerWidget {
         ),
         const SizedBox(height: AppSpacing.lg),
 
-        // ─── Info Cards (Credit Mix + Credit Age) ────
         _buildInfoCards(data, isTablet),
         const SizedBox(height: AppSpacing.xl),
 
-        // ─── Detailed Insights CTA ──────────────────
         Container(
           width: double.infinity,
           height: 56,
@@ -444,10 +413,6 @@ class DashboardScreen extends ConsumerWidget {
     );
   }
 
-  /// Builds the Credit Mix and Credit Age info cards.
-  ///
-  /// On tablets, cards are displayed side by side with more spacing.
-  /// On mobile, they use a responsive row layout.
   Widget _buildInfoCards(DashboardData data, bool isTablet) {
     return Row(
       children: [
@@ -516,7 +481,6 @@ class DashboardScreen extends ConsumerWidget {
     );
   }
 
-  /// Empty state UI shown when no dashboard data exists.
   Widget _buildEmptyState(WidgetRef ref) {
     return Center(
       key: const ValueKey('empty'),
@@ -569,8 +533,6 @@ class DashboardScreen extends ConsumerWidget {
   }
 }
 
-/// Small circular action button used in the dashboard header
-/// for WhatsApp and Profile shortcuts.
 class _CircleActionButton extends StatelessWidget {
   const _CircleActionButton({
     required this.icon,
@@ -601,7 +563,6 @@ class _CircleActionButton extends StatelessWidget {
   }
 }
 
-/// Helper widget to animate a list of children with a staggered delay.
 class _StaggeredListAnimator extends StatefulWidget {
   const _StaggeredListAnimator({
     required this.children,

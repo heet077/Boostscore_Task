@@ -5,20 +5,11 @@ import 'auth/auth_providers.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 
-/// Application entry point.
-///
-/// Initializes Flutter bindings, wraps the app in [ProviderScope]
-/// for Riverpod state management, and kicks off the auth check.
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   runApp(const ProviderScope(child: BoostScoreApp()));
 }
 
-/// Root widget of the BoostScore application.
-///
-/// Uses [MaterialApp.router] with [GoRouter] for declarative routing.
-/// On first build, checks secure storage for an existing token
-/// to determine if the user should go to login or dashboard.
 class BoostScoreApp extends ConsumerStatefulWidget {
   const BoostScoreApp({super.key});
 

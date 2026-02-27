@@ -8,10 +8,6 @@ import '../../core/constants/app_text_styles.dart';
 import '../auth_providers.dart';
 import '../data/models/auth_state.dart';
 
-/// Login screen — entry point of the authentication flow.
-///
-/// Captures the user's email or phone number and initiates
-/// the OTP send flow. On success, navigates to the OTP screen.
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
 
@@ -58,7 +54,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  // ─── Logo / Brand ──────────────────────────
                   Image.asset('assets/logo.png', height: isTablet ? 80 : 80),
                   const SizedBox(height: AppSpacing.xs),
                   Text(
@@ -79,7 +74,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   ),
                   const SizedBox(height: AppSpacing.xxl),
 
-                  // ─── Email / Phone Input ───────────────────
                   Text(
                     'Email or Phone Number',
                     style: AppTextStyles.labelLarge.copyWith(
@@ -151,7 +145,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   ),
                   const SizedBox(height: AppSpacing.lg),
 
-                  // ─── Error Message ─────────────────────────
                   if (authState.status == AuthStatus.error &&
                       authState.errorMessage != null)
                     Padding(
@@ -165,7 +158,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       ),
                     ),
 
-                  // ─── Send OTP Button ───────────────────────
                   SizedBox(
                     height: AppSpacing.buttonHeight,
                     child: ElevatedButton(
@@ -184,7 +176,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   ),
                   const SizedBox(height: AppSpacing.xl),
 
-                  // ─── Footer ────────────────────────────────
                   Text(
                     'We\'ll send a 6-digit code to verify your identity',
                     style: AppTextStyles.bodySmall.copyWith(
