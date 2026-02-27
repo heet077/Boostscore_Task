@@ -1,0 +1,7 @@
+﻿Analyzing lib...
+
+warning - core\router\app_router.dart:1:8 - Unused import: 'package:flutter/material.dart'. Try removing the import directive. - unused_import
+warning - dashboard\ui\widgets\credit_score_gauge.dart:6:8 - Unused import: '../../../core/constants/app_spacing.dart'. Try removing the import directive. - unused_import
+warning - dashboard\ui\widgets\shimmer_dashboard.dart:4:8 - Unused import: '../../../core/constants/app_colors.dart'. Try removing the import directive. - unused_import
+
+3 issues found.
